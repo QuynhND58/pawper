@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sổ cài đặt Pawper</title>
-<meta name="claude:search" content="Sổ tay hướng dẫn cài Pawper trên máy tính. Người xem chọn linh vật, đi qua bảy bước, bấm thử trên các màn hình vẽ tay và sao chép lời nhắn cho Claude. Giao diện là cuốn sổ lò xo vẽ tay trên nền vàng, có chú cún dẫn đường.">
+<meta name="claude:search" content="Sổ tay hướng dẫn cài Pawper trên máy tính. Người xem chọn linh vật, đi qua tám bước, bấm thử trên các màn hình vẽ tay và sao chép lời nhắn cho Claude. Giao diện là cuốn sổ lò xo vẽ tay trên nền vàng, có chú cún dẫn đường.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;700&display=swap">
 <style>
@@ -60,6 +60,14 @@ details p{padding:6px 0 0;font-size:16px}
 .tops small{font-size:14px;color:#44474F}
 #own{margin-top:8px}
 .mine{color:var(--pen);overflow-wrap:anywhere}
+.pets{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+.pets .chip{line-height:1.25;align-content:start}
+.pets .foto{width:46px;height:46px}
+.foto{display:grid;place-items:center;border:3px solid var(--ink);border-radius:50% 46% 52% 48%;background:#fff;overflow:hidden;width:120px;height:120px;margin:0 auto}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}.foto svg{width:62%!important;height:62%!important}
+.walker .foto{width:42px;height:42px;border-width:2.5px}.guide .foto{margin-bottom:14px}
+.cover .art .foto{width:min(340px,80%);height:auto;aspect-ratio:1;border-width:4px}
+.reader .onbia{padding:0;min-height:0;display:block}.onbia svg{display:block;width:100%;height:130px}
 /* màn hình vẽ tay */
 .win{border:3px solid var(--ink);border-radius:14px 18px 13px 17px;background:#fff;overflow:hidden;height:350px;display:flex;flex-direction:column;position:relative}
 .bar{display:flex;align-items:center;gap:7px;padding:9px 13px;border-bottom:2.5px solid var(--ink);font-size:14px;flex:none}
@@ -99,7 +107,7 @@ details p{padding:6px 0 0;font-size:16px}
  .page{padding:26px 20px}.page+.page{padding:24px 18px;border-left:0;border-top:3px dashed #B4BAC4}
  .cover .page+.page{order:-1;border:0;padding-bottom:0}
 }
-@media(max-width:480px){.guide{grid-template-columns:88px minmax(0,1fr)}.guide .pet svg{width:88px;height:104px}.bub{margin-bottom:24px;padding:11px 14px}.side{grid-template-columns:104px minmax(0,1fr);gap:10px}.in{padding:12px}.stop{width:34px;margin-left:-17px;padding:2px}.stop i{width:26px;height:26px}}
+@media(max-width:480px){.guide{grid-template-columns:88px minmax(0,1fr)}.guide .pet svg{width:88px;height:104px}.guide .foto{width:80px;height:80px}.pets{grid-template-columns:repeat(2,minmax(0,1fr))}.bub{margin-bottom:24px;padding:11px 14px}.side{grid-template-columns:104px minmax(0,1fr);gap:10px}.in{padding:12px}.stop{width:34px;margin-left:-17px;padding:2px}.stop i{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -117,29 +125,32 @@ details p{padding:6px 0 0;font-size:16px}
 <script>
 {
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const art=id=>$('#'+id).innerHTML, KEY='pawper-so-cai-dat';
-const PET={cun:'Cún',meo:'Mèo',tho:'Thỏ'}, DEV=['Kindle','PocketBook','Điện thoại'];
+const PAW='<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#1C1D21"><ellipse cx="30" cy="40" rx="13" ry="10.5"/><ellipse cx="12.5" cy="27" rx="5" ry="6.5"/><ellipse cx="24" cy="16" rx="5" ry="7"/><ellipse cx="37" cy="16" rx="5" ry="7"/><ellipse cx="48" cy="27" rx="5" ry="6.5"/></g></svg>';
+const art=id=>id.endsWith('-anh')?`<span class="foto">${S.photo?`<img src="${esc(S.photo)}" alt="">`:PAW}</span>`:$('#'+id).innerHTML, KEY='pawper-so-cai-dat-2';
+const PET={cun:'Cún',meo:'Mèo',tho:'Thỏ',anh:'Thú cưng của bạn'}, DEV=['Kindle','PocketBook','Điện thoại'];
 const TOPS=[['Kinh doanh','Khởi nghiệp, cách các công ty kiếm tiền'],['Tài chính','Chứng khoán, vàng, lãi suất, nhà đất'],['Công nghệ và AI','Công cụ mới và cách dùng vào việc'],['Tâm lý và thói quen','Hiểu mình, làm việc đều hơn'],['Sức khoẻ','Ăn, ngủ, vận động theo nghiên cứu mới'],['Khoa học','Phát hiện mới, kể cho dễ hiểu']], TOP=TOPS.map(t=>t[0]);
-let S={step:0,pet:'cun',dev:'Kindle',top:['Kinh doanh','Công nghệ và AI'],own:'',src:'',len:'10 phút',hour:'6:00',done:[]};
+let S={step:0,pet:'cun',pname:'',photo:'',look:'',dev:'Kindle',top:['Kinh doanh','Công nghệ và AI'],own:'',src:'',len:'10 phút',hour:'6:00',done:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 S.top=S.top.filter(t=>TOP.includes(t));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let n=0; // đã bấm thử tới đâu trong màn hình vẽ
-const name=()=>PET[S.pet], low=()=>name().toLowerCase();
+const raw=()=>S.pname.trim()||(S.pet=='anh'?'Bạn nhỏ':PET[S.pet]), name=()=>esc(raw()), low=()=>S.pname.trim()?name():name().toLowerCase();
+const petLine=()=>S.pet=='anh'?`vẽ từ ảnh thú cưng tôi gửi kèm, tên ${raw()}${S.look.trim()?`. Điểm cần giữ: ${S.look.trim()}`:''}`:`${PET[S.pet]}${S.pname.trim()?`, tên ${raw()}`:''}`;
 const mail=()=>({Kindle:'email @kindle.com','PocketBook':'email @pbsync.com','Điện thoại':'chính Gmail của tôi'}[S.dev]);
-const msg=()=>`Cài bản tin Pawper cho tôi.\nMáy đọc: ${S.dev}\nGửi tới: ${mail()} (hãy hỏi tôi địa chỉ)\nChủ đề: ${S.top.join(', ')||(S.own.trim()?'theo mô tả bên dưới':'hãy gợi ý cho tôi')}\n${S.own.trim()?`Chủ đề tôi tự mô tả: ${S.own.trim()}\n`:''}Nguồn: ${S.src.trim()||'hãy đề xuất cho tôi'}\nĐộ dài: ${S.len}\nGiờ nhận: ${S.hour} mỗi ngày\nHãy làm một số thử trước, tôi xem được rồi mới đặt lịch.`;
+const msg=()=>`Cài bản tin Pawper cho tôi.\nLinh vật: ${petLine()}\nMáy đọc: ${S.dev}\nGửi tới: ${mail()} (hãy hỏi tôi địa chỉ)\nChủ đề: ${S.top.join(', ')||(S.own.trim()?'theo mô tả bên dưới':'hãy gợi ý cho tôi')}\n${S.own.trim()?`Chủ đề tôi tự mô tả: ${S.own.trim()}\n`:''}Nguồn: ${S.src.trim()||'hãy đề xuất cho tôi'}\nĐộ dài: ${S.len}\nGiờ nhận: ${S.hour} mỗi ngày\nHãy làm một số thử trước, tôi xem được rồi mới đặt lịch.`;
 const win=(url,b)=>`<div class="win"><div class="bar"><b></b><b></b><b></b><span>${url}</span></div><div class="in">${b}</div></div>`;
 const hit=t=>`<button class="hit" data-hit>${t}</button>`, fake=(a,b='')=>`<div class="fake"><span>${a}</span><span>${b}</span></div>`;
 const side=(items,on,b)=>`<div class="side"><div class="menu">${items.map(i=>i===on?hit(i):`<span>${i}</span>`).join('')}</div><div class="stack">${b}</div></div>`;
 const chips=(key,list)=>`<div class="row">${list.map(v=>`<button class="chip" data-set="${key}" data-v="${v}" aria-pressed="${Array.isArray(S[key])?S[key].includes(v):S[key]===v}">${v}</button>`).join('')}</div>`;
 
 const STEPS=[
+{t:()=>'Chọn linh vật của bạn',custom:1},
 {t:()=>`Mang Pawper về máy`,
  li:()=>['Mở <a href="https://github.com/QuynhND58/pawper" target="_blank" rel="noopener">trang Pawper trên GitHub</a>.','Bấm nút <mark>Code</mark>, rồi chọn <mark>Download ZIP</mark>.','Giải nén file vừa tải. Bên trong có <b>bo-cai-pawper.zip</b>. Để nguyên file này, đừng giải nén tiếp.'],
  help:'GitHub nhìn nhiều chữ, nhưng bạn chỉ cần đúng một nút. Không cần tài khoản và không cần gõ lệnh.',
  max:2,mock:n=>win('github.com/QuynhND58/pawper',`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">pawper</b>${n==0?hit('Code ▾'):'<span class="fake">Code ▾</span>'}</div>${n==1?`<div style="align-self:flex-end;border:2.5px solid;border-radius:12px;padding:10px;display:grid;gap:8px;width:220px">${fake('Open with GitHub')}${hit('Download ZIP')}</div>`:n>1?`<div style="align-self:flex-end" class="ok">pawper-main.zip đã tải xong</div>`+fake('huong-dan')+fake('bo-cai-pawper.zip','để nguyên')+fake('README'):fake('huong-dan')+fake('bo-cai-pawper.zip')+fake('README')}`),
  say:()=>['Bấm thử nút màu vàng đi. Đây là màn hình vẽ, không sợ hỏng.','Đúng rồi! Giờ chọn Download ZIP.','Gâu! Bộ cài về tới nhà rồi.']},
-{t:()=>`Kể ${name()} nghe bạn thích gì`,custom:1},
+{t:()=>`Kể ${name()} nghe bạn thích gì`,custom:2},
 {t:()=>'Đưa bộ cài cho Claude',
  li:()=>['Mở <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. Vào <mark>Settings</mark>, <mark>Capabilities</mark>, bật tạo file (Code execution and file creation).','Vào <mark>Customize</mark>, <mark>Skills</mark>, bấm dấu <mark>+</mark>, chọn <mark>Create skill</mark>, rồi <mark>Upload a skill</mark>.','Chọn file <b>bo-cai-pawper.zip</b>.'],
  help:'Không thấy mục tải lên? Kiểm tra lại bước bật tạo file. Tài khoản của công ty có thể cần quản trị viên cho phép.',
@@ -157,7 +168,7 @@ const STEPS=[
   :win(S.dev,n==0?fake(S.dev=='PocketBook'?'Send-to-PocketBook':'Thông báo từ Gmail',hit('Bật')):fake('Đã bật','<b class="ok">Xong</b>')+(n==1?`<p>Có thư mới:</p>${hit(S.dev=='PocketBook'?'Đồng ý người gửi này':'Pawper: báo sáng nay đã tới')}`:'<b class="ok">Báo vào được rồi.</b>')),
  say:()=>S.dev=='Kindle'?['Kindle khoá cửa với người lạ. Mình đi xin phép nhé.','Thêm Gmail của bạn vào danh sách khách quen.','Cửa mở rồi! Từ giờ báo vào thẳng Kindle.']:['Bật lên để báo tìm được bạn.','Có thư gõ cửa kìa, bấm vào xem.','Thông rồi! Từ giờ báo tới tận nơi.']},
 {t:()=>`Gọi ${name()} dậy`,
- li:()=>['Mở cuộc trò chuyện mới với Claude rồi dán lời nhắn dưới đây.','Claude hỏi thêm vài câu, rồi gửi một số thử.','Kiểm tra số thử đã hiện trên máy của bạn chưa.'],
+ li:()=>['Mở cuộc trò chuyện mới với Claude rồi dán lời nhắn dưới đây.',...(S.pet=='anh'?[`Kéo ảnh của ${name()} vào cùng tin nhắn. Claude vẽ rồi đưa bạn xem, chưa giống thì bảo sửa.`]:[]),'Claude hỏi thêm vài câu, rồi gửi một số thử.','Kiểm tra số thử đã hiện trên máy của bạn chưa.'],
  extra:()=>`<div><pre class="msg" id="msg" style="margin:0 0 10px;font-family:inherit" tabindex="0"></pre><button class="mini" id="copy">Sao chép lời nhắn</button> <span id="copied" class="ok" role="status"></span></div>`,
  max:2,mock:n=>win('claude.ai',n==0?`<p style="margin-top:auto">Lời nhắn đã dán vào đây.</p><div class="fake"><span>Cài bản tin Pawper cho tôi…</span>${hit('Gửi')}</div>`:`<div class="say">Cài bản tin Pawper cho tôi.</div><div class="rep">Mình đã làm xong số thử. Gửi tới ${esc(S.dev)} nhé?</div>${n==1?`<div style="align-self:flex-end">${hit('Ừ, gửi đi')}</div>`:`<div class="say">Ừ, gửi đi</div><div class="rep ok">Đã gửi. Bạn xem trên ${esc(S.dev)} nhé.</div>`}`),
  say:()=>['Lời nhắn này gom hết những gì bạn đã chọn.','Claude hỏi trước khi gửi. Bạn đồng ý là được.','Báo thử đang trên đường tới!']},
@@ -177,17 +188,26 @@ function trail(){
 const rings='<div class="rings" aria-hidden="true">'+'<i></i>'.repeat(13)+'</div>';
 const nav=(t='Xong, đi tiếp')=>`<div class="nav"><button class="go" id="next">${t}</button><button class="back" id="prev">Quay lại</button></div>`;
 const guide=t=>`<div class="guide"><div class="pet">${art('a-'+S.pet)}</div><div class="bub" role="status">${t}</div></div>`;
-const petPick=()=>`<div class="pets">${Object.keys(PET).map(k=>`<button class="chip" data-set="pet" data-v="${k}" aria-pressed="${S.pet==k}">${art('f-'+k)}${PET[k]}</button>`).join('')}</div>`;
+const petPick=()=>`<div class="pets" role="group" aria-label="Linh vật">${Object.keys(PET).map(k=>`<button class="chip" data-set="pet" data-v="${k}" aria-pressed="${S.pet==k}">${art('f-'+k)}${PET[k]}</button>`).join('')}</div>`;
 
-function cover(){return `<div class="sheet cover"><section class="page"><h1>Đón ${low()} đưa báo về nhà</h1><p>Đi theo ${low()} qua 7 bước trên máy tính. Từ hôm sau, mỗi sáng có một bản tin của riêng bạn trên máy đọc sách hoặc điện thoại.</p>
-<div><p class="lab">Ai sẽ dẫn đường?</p>${petPick()}</div><div><p class="lab">Bạn đọc báo ở đâu?</p>${chips('dev',DEV)}</div>
+function cover(){return `<div class="sheet cover"><section class="page"><h1>Đón ${low()} đưa báo về nhà</h1><p>Đi theo ${low()} qua 8 bước trên máy tính. Từ hôm sau, mỗi sáng có một bản tin của riêng bạn trên máy đọc sách hoặc điện thoại.</p>
+<div><p class="lab">Bạn đọc báo ở đâu?</p>${chips('dev',DEV)}</div>
 <div><p class="lab">Cần có sẵn</p><ul class="need"><li>Máy tính có mạng</li><li>Tài khoản Claude trả phí, từ gói Pro</li><li>Một tài khoản Gmail</li></ul></div>
 <div class="nav"><button class="go" id="next">${S.done.length?'Đi tiếp':'Lên đường'}</button>${S.done.length?'<button class="back" id="reset">Làm lại từ đầu</button>':''}</div></section>
 <section class="page"><div class="art">${S.pet=='cun'?art('hero'):art('a-'+S.pet)}</div></section>${rings}</div>`}
 
+const petTip=()=>S.pet!='anh'?`${S.pname.trim()?`Chào bạn, mình là ${name()}!`:'Đặt cho mình một cái tên nhé.'} Mình sẽ có mặt trên bìa mỗi số báo.`:S.photo?`${name()} đây rồi! Đến bước 7, bạn gửi ảnh này cho Claude để vẽ thành linh vật.`:'Chọn một tấm ảnh đi. Mình muốn xem bạn nhỏ nhà bạn trông thế nào.';
+const petCover=()=>`<strong>Pawper</strong><div class="onbia">${art('a-'+S.pet)}</div><span>${name()} mang báo tới</span>`;
+function mascot(){return `<div class="sheet"><section class="page"><h2>${STEPS[0].t()}</h2><p>Linh vật dẫn bạn đi hết cuốn sổ này, rồi xuất hiện trên bìa bản tin mỗi sáng.</p>
+${petPick()}
+${S.pet=='anh'?`<div><p class="lab" style="margin:0">Ảnh thú cưng</p><p class="note" style="margin-bottom:9px">Chọn ảnh thấy rõ mặt, đủ sáng, chỉ có một bé. Ảnh chỉ lưu trong trình duyệt này.</p><input type="file" id="photo" accept="image/*" hidden><button class="mini" id="pick">${S.photo?'Đổi ảnh khác':'Chọn ảnh'}</button> <span id="perr" role="status"></span></div>
+<div><label class="lab" for="look" style="display:block;margin:0">Nét riêng cần giữ</label><input class="line" id="look" maxlength="120" placeholder="Ví dụ: đốm đen ở mắt phải, tai cụp" value="${esc(S.look)}"></div>`:''}
+<div><label class="lab" for="pname" style="display:block;margin:0">Tên linh vật</label><input class="line" id="pname" maxlength="14" placeholder="Ví dụ: Bông" value="${esc(S.pname)}"></div>${nav()}</section>
+<section class="page"><div class="reader"><div id="paper">${petCover()}</div></div><div id="tip" style="margin-top:auto">${guide(petTip())}</div></section>${rings}</div>`}
+
 const paper=()=>`<strong>Pawper</strong><span>${S.hour} mỗi ngày, đọc ${S.len}</span>${S.top.map(t=>`<b>${t}</b>`).join('')}${S.own.trim()?`<b class="mine">${esc(S.own.trim())}</b>`:''}${S.top.length||S.own.trim()?'':'<span>Chưa có chủ đề nào</span>'}`;
-const tip=()=>{const c=S.top.length+(S.own.trim()?1:0);return c>4?'Hơi nhiều đó. Từ 2 đến 4 chủ đề thì đọc vừa đẹp.':c?'Đây là tờ báo của bạn. Đến bước 6, mình gom các lựa chọn này thành lời nhắn cho Claude.':'Chọn một chủ đề có sẵn, hoặc tự viết điều bạn quan tâm nhé.'};
-function wish(){return `<div class="sheet"><section class="page"><h2>${STEPS[1].t()}</h2>
+const tip=()=>{const c=S.top.length+(S.own.trim()?1:0);return c>4?'Hơi nhiều đó. Từ 2 đến 4 chủ đề thì đọc vừa đẹp.':c?'Đây là tờ báo của bạn. Đến bước 7, mình gom các lựa chọn này thành lời nhắn cho Claude.':'Chọn một chủ đề có sẵn, hoặc tự viết điều bạn quan tâm nhé.'};
+function wish(){return `<div class="sheet"><section class="page"><h2>${STEPS[2].t()}</h2>
 <div><p class="lab" style="margin:0">Bạn muốn đọc về chủ đề nào?</p><p class="note" style="margin-bottom:9px">Chọn từ 2 đến 4. Mỗi chủ đề là một phần trong bản tin.</p><div class="tops">${TOPS.map(([t,d])=>`<button class="chip" data-set="top" data-v="${t}" aria-pressed="${S.top.includes(t)}"><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
 <div><label class="lab" for="own" style="display:block;margin:0">Chủ đề khác bạn quan tâm</label><p class="note" id="ownh">Tả bằng lời của bạn, càng cụ thể càng tốt.</p><input class="line" id="own" aria-describedby="ownh" placeholder="Ví dụ: quảng cáo cho quán cà phê nhỏ" value="${esc(S.own)}"></div>
 <div><label class="lab" for="src" style="display:block;margin:0">Podcast hoặc trang báo bạn theo dõi</label><input class="line" id="src" placeholder="Dán link, hoặc để trống" value="${esc(S.src)}"></div>
@@ -196,7 +216,7 @@ function wish(){return `<div class="sheet"><section class="page"><h2>${STEPS[1].
 
 function end(){return `<div class="sheet cover"><section class="page"><h1>${name()} đã biết đường về nhà</h1><p>Số báo tiếp theo tới lúc <mark>${S.hour}</mark>, trên <mark>${S.dev}</mark>. Bạn tắt máy tính được rồi.</p>
 <div><p class="lab">Muốn đổi gì, cứ nhắn Claude</p><ul class="need"><li>“Đổi bản tin sang 5 phút”</li><li>“Thêm chủ đề khoa học”</li><li>“Tạm dừng bản tin tuần này”</li></ul></div>
-<details><summary>Sáng mai không thấy báo?</summary><p>Mở Gmail xem thư đã nằm trong mục Đã gửi chưa. ${S.dev=='Kindle'?'Tìm thư Amazon xin xác nhận, vì phải bấm trong 48 giờ. Rồi bật Wi-Fi trên Kindle và đồng bộ lại.':'Rồi kiểm tra lại bước 5.'}</p></details>
+<details><summary>Sáng mai không thấy báo?</summary><p>Mở Gmail xem thư đã nằm trong mục Đã gửi chưa. ${S.dev=='Kindle'?'Tìm thư Amazon xin xác nhận, vì phải bấm trong 48 giờ. Rồi bật Wi-Fi trên Kindle và đồng bộ lại.':'Rồi kiểm tra lại bước 6.'}</p></details>
 <div class="nav"><button class="go" id="cover">Về trang đầu</button><button class="back" id="prev">Quay lại</button></div></section><section class="page"><div class="art">${S.pet=='cun'?art('hero'):art('a-'+S.pet)}</div></section>${rings}</div>`}
 
 function step(i){const s=STEPS[i-1];return `<div class="sheet"><section class="page"><h2>${s.t()}</h2><ol class="steps">${s.li().map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${s.extra?s.extra():''}${s.help?`<details><summary>Bị kẹt?</summary><p>${s.help}</p></details>`:''}${nav(i==LAST-1?'Xong hết rồi':'Xong, đi tiếp')}</section>
@@ -204,7 +224,7 @@ function step(i){const s=STEPS[i-1];return `<div class="sheet"><section class="p
 
 function practice(hop){const s=STEPS[S.step-1];$('#mock').innerHTML=s.mock(n);$('#guide').innerHTML=guide(s.say()[n]+(n==s.max?' <button class="back" id="again" style="padding:0">Thử lại</button>':''));if(hop&&n==s.max)$('.pet').classList.add('hop')}
 function draw(){
- const i=S.step;$('#book').innerHTML=i==0?cover():i==LAST?end():STEPS[i-1].custom?wish():step(i);
+ const i=S.step;$('#book').innerHTML=i==0?cover():i==LAST?end():STEPS[i-1].custom==1?mascot():STEPS[i-1].custom?wish():step(i);
  if($('#mock'))practice();if($('#msg'))$('#msg').textContent=msg();trail();save();
 }
 function go(i){S.step=Math.max(0,Math.min(LAST,i));n=0;draw();const h=S.step?S.step==LAST?'xong':'buoc-'+S.step:'bia';if(location.hash!='#'+h)location.hash=h;scrollTo(0,0);$('#book').focus({preventScroll:true})}
@@ -215,11 +235,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  switch(b.id){
   case'next':if(S.step&&!S.done.includes(S.step))S.done.push(S.step);return go(S.step+1);
   case'prev':return go(S.step-1);case'home':case'cover':return go(0);
+  case'pick':return $('#photo').click();
   case'again':n=0;practice();return $('[data-hit]').focus({preventScroll:true});
   case'reset':S.done=[];return go(0);
   case'copy':{const ok=()=>$('#copied').textContent='Đã chép, dán vào Claude nhé.',no=()=>{getSelection().selectAllChildren($('#msg'));$('#copied').textContent='Đã bôi đen, bấm Ctrl+C để chép.'};try{navigator.clipboard.writeText(msg()).then(ok,no)}catch(e){no()}}
  }});
-document.addEventListener('input',e=>{const k=e.target.id;if(k=='src'||k=='own'){S[k]=e.target.value;save();if(k=='own'){$('#paper').innerHTML=paper();$('#tip .bub').textContent=tip()}}});
+function readPhoto(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,360,360);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,360,360);URL.revokeObjectURL(u);S.photo=c.toDataURL('image/jpeg',.82);draw();$('#pick').focus({preventScroll:true})};
+ im.onerror=()=>{URL.revokeObjectURL(u);$('#perr').textContent='Không mở được ảnh này. Thử ảnh JPG hoặc PNG nhé.'};im.src=u}
+document.addEventListener('input',e=>{const k=e.target.id;if(k=='photo')return readPhoto(e.target.files[0]);if(['src','own','look','pname'].includes(k)){S[k]=e.target.value;save();if(k=='pname'){$('#paper').innerHTML=petCover();$('#tip .bub').innerHTML=petTip()}if(k=='own'){$('#paper').innerHTML=paper();$('#tip .bub').textContent=tip()}}});
 const fromHash=()=>{const h=location.hash.slice(1),m=h.match(/^buoc-(\d)$/);return h=='bia'?0:h=='xong'?LAST:m&&m[1]>0&&m[1]<LAST?+m[1]:null};
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==null&&i!==S.step)go(i)});
 const i0=fromHash();if(i0!==null)S.step=i0;draw();
