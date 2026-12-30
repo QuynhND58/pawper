@@ -24,59 +24,25 @@ def trang(ten, than, ngon_ngu):
             f'<link rel="stylesheet" type="text/css" href="kieu.css"/></head><body>{than}</body></html>')
 
 
-def ve_bia(ten, ngay, phu_de, linh_vat=None, ten_linh_vat=""):
-    """Bìa PNG đen trắng. Thiếu Pillow hoặc font thì bỏ bìa."""
+def ve_bia(d, ngay, linh_vat):
+    """Bìa theo phong cách. Thiếu Pillow thì bỏ bìa, sách vẫn đóng được."""
     try:
-        import io
-        from PIL import Image, ImageDraw, ImageFont
-        duong = "DejaVuSans-Bold.ttf"
-        try:
-            ImageFont.truetype(duong, 20)
-        except OSError:
-            import matplotlib
-            duong = str(pathlib.Path(matplotlib.get_data_path()) / "fonts/ttf/DejaVuSans-Bold.ttf")
-        anh = Image.new("L", (1200, 1600), 255)
-        ve = ImageDraw.Draw(anh)
-
-        def viet(chu, y, co, toi_da):
-            f = ImageFont.truetype(duong, co)
-            dong = [""]
-            for tu in chu.split():
-                thu = (dong[-1] + " " + tu).strip()
-                if dong[-1] and ve.textlength(thu, font=f) > 960:
-                    dong.append(tu)
-                else:
-                    dong[-1] = thu
-            if len(dong) > toi_da:
-                dong = dong[:toi_da]
-                dong[-1] += "…"
-            for d in dong:
-                ve.text((120, y), d, font=f, fill=0)
-                y += int(co * 1.3)
-            return y
-
-        ve.rectangle((60, 60, 1140, 1540), outline=0, width=8)
-        ve.rectangle((120, 150, 360, 170), fill=0)
-        y = viet(ten, 230, 110, 3)
-        y = viet(phu_de, y + 40, 54, 3 if linh_vat else 5)
-        if linh_vat:
-            hinh = Image.open(linh_vat).convert("RGBA")
-            nen = Image.new("RGBA", hinh.size, "white")
-            nen.alpha_composite(hinh)
-            hinh = nen.convert("L")
-            canh = min(700, 1310 - (y + 30))
-            ti_le = canh / max(hinh.size)
-            hinh = hinh.resize((round(hinh.width * ti_le), round(hinh.height * ti_le)), Image.LANCZOS)
-            anh.paste(hinh, ((1200 - hinh.width) // 2, 1310 - hinh.height))
-            if ten_linh_vat:
-                viet(f"{ten_linh_vat} mang báo tới", 1335, 40, 1)
-        viet(ngay, 1410, 64, 1)
-        ra = io.BytesIO()
-        anh.save(ra, "PNG")
-        return ra.getvalue()
-    except Exception as e:
+        import bia
+    except ImportError as e:
         print(f"Bỏ bìa: {e}", file=sys.stderr)
         return None
+    return bia.ve_bia(d["phong_cach"], d["ten"], ngay, d.get("tieu_de", ""), d.get("phu_de", ""), linh_vat,
+                      d.get("ten_linh_vat", ""), [c["ten"] for c in d["chuong"] if c["ten"] != "Điểm nhanh"])
+
+
+def kieu_chu(ma):
+    try:
+        import bia
+    except ImportError:
+        return "", []
+    if ma not in bia.PHONG_CACH:
+        sys.exit(f'Lỗi: không có phong cách "{ma}". Chọn một trong: {", ".join(bia.PHONG_CACH)}')
+    return bia.kieu(ma)
 
 
 def dong(vao, ra):
@@ -120,7 +86,12 @@ def dong(vao, ra):
                  for i, c in enumerate(d["chuong"], 1))
     tep["mucluc.xhtml"] = trang("Mục lục", f'<nav epub:type="toc" id="toc"><h1>Mục lục</h1><ol>{li}</ol></nav>', ngon_ngu)
     muc.append(("nav", "mucluc.xhtml", "application/xhtml+xml", ' properties="nav"'))
-    tep["kieu.css"] = CSS
+    d["phong_cach"] = d.get("phong_cach") or "so-tay"
+    rieng, font = kieu_chu(d["phong_cach"])
+    tep["kieu.css"] = CSS + rieng
+    for i, f in enumerate(font, 1):
+        tep[f.name] = f.read_bytes()
+        muc.append((f"chu{i}", f.name, "font/ttf", ""))
     muc.append(("css", "kieu.css", "text/css", ""))
     dau, meta_bia = ["nav"], ""
     linh_vat = None
@@ -128,7 +99,7 @@ def dong(vao, ra):
         linh_vat = vao.parent / d["linh_vat"]
         if not linh_vat.is_file():
             sys.exit(f'Lỗi: không thấy hình linh vật "{d["linh_vat"]}".')
-    bia = ve_bia(d["ten"], ngay_viet, d.get("phu_de", ""), linh_vat, d.get("ten_linh_vat", ""))
+    bia = ve_bia(d, ngay, linh_vat)
     if bia:
         tep["bia.png"] = bia
         muc.append(("bia", "bia.png", "image/png", ' properties="cover-image"'))
