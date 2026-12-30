@@ -96,9 +96,8 @@ def dong(vao, ra):
     dau, meta_bia = ["nav"], ""
     linh_vat = None
     if d.get("linh_vat"):
-        linh_vat = vao.parent / d["linh_vat"]
-        if not linh_vat.is_file():
-            sys.exit(f'Lỗi: không thấy hình linh vật "{d["linh_vat"]}".')
+        import linh_vat as lv
+        linh_vat = lv.mo(d["linh_vat"] if d["linh_vat"] in ("cun", "meo", "tho") else vao.parent / d["linh_vat"])
     bia = ve_bia(d, ngay, linh_vat)
     if bia:
         tep["bia.png"] = bia

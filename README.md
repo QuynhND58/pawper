@@ -4,7 +4,7 @@
 
 # Pawper
 
-Mỗi sáng, một bản tin của riêng bạn tới Kindle, Boox, Kobo, PocketBook hoặc điện thoại. Bạn chọn chủ đề và nguồn, Claude của bạn đọc, tóm tắt rồi gửi. Trên bìa là linh vật của bạn: Cún, Mèo, Thỏ, hoặc chính thú cưng nhà bạn do Claude vẽ lại từ ảnh. Bạn cũng chọn được 1 trong 16 phong cách trình bày.
+Mỗi sáng, một bản tin của riêng bạn tới Kindle, Boox, Kobo, PocketBook hoặc điện thoại. Bạn chọn chủ đề và nguồn, Claude của bạn đọc, tóm tắt rồi gửi. Trên bìa là linh vật của bạn: Cún, Mèo, Thỏ, hoặc chính thú cưng nhà bạn do Claude vẽ lại từ ảnh. Bạn cũng chọn được 1 trong 16 phong cách, và linh vật được vẽ lại theo đúng nét của phong cách đó.
 
 ### [Mở sổ hướng dẫn cài đặt](https://quynhnd58.github.io/pawper/huong-dan/)
 

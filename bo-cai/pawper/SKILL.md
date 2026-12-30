@@ -70,7 +70,7 @@ Không bao giờ xin mật khẩu hay mã đăng nhập.
 
 1. **Chống trùng.** Tìm trong thư đã gửi tới địa chỉ ở dòng "Gửi tới". Hôm nay (theo múi giờ trong cài đặt) đã có thư tiêu đề bắt đầu bằng "Pawper" và đúng ngày thì dừng, trừ khi người dùng xin làm lại. Kobo đồng bộ qua Drive thì tìm file cùng ngày trong thư mục Rakuten Kobo thay cho thư đã gửi. Không chọn lại tập podcast đã có trong tiêu đề thư hoặc tên file cũ.
 2. **Lấy tin và viết** theo [references/quy-tac-viet.md](references/quy-tac-viet.md). Đọc hết file này trước khi bắt đầu. Tối đa 35 lượt tìm và đọc web.
-3. **Đóng sách.** Lấy linh vật trong khối CÀI ĐẶT: loại có sẵn thì chép từ `linh-vat/`, loại vẽ từ ảnh thì chạy `scripts/ve_linh_vat.py` với bản vẽ đã lưu, không vẽ lại từ đầu. Đặt hình cạnh file JSON. Viết nội dung vào một file JSON rồi chạy script trong thư mục của skill này:
+3. **Đóng sách.** Lấy linh vật trong khối CÀI ĐẶT: loại có sẵn thì ghi `"linh_vat": "cun"`, `"meo"` hoặc `"tho"`; loại vẽ từ ảnh thì chép nguyên bản vẽ đã lưu ra file `linh-vat.json` cạnh file nội dung và ghi tên file đó, không vẽ lại từ đầu. Script tự vẽ lại linh vật theo nét của phong cách. Viết nội dung vào một file JSON rồi chạy script trong thư mục của skill này:
 
    ```
    python3 scripts/dong_sach.py noidung.json "Pawper 2027-01-15.epub"
@@ -84,7 +84,7 @@ Không bao giờ xin mật khẩu hay mã đăng nhập.
      "tieu_de": "Vì sao càng bận càng nên ngủ sớm",
      "phu_de": "Ngủ đủ là một lợi thế",
      "ngon_ngu": "vi",
-     "linh_vat": "linh-vat.png",
+     "linh_vat": "cun",
      "ten_linh_vat": "Bông",
      "chuong": [
        {"ten": "Điểm nhanh", "html": "<ul><li>Ý thứ nhất</li></ul>"},
@@ -138,7 +138,7 @@ Chỉ giữ câu cho phép gửi khi người dùng đã đồng ý.
 | `thuy-si` | Thụy Sĩ | Chữ lớn, gọn, thẳng vào ý |
 | `truyen-tranh` | Truyện tranh | Chấm in, khung tranh, sôi nổi |
 | `pixel` | Pixel | Vui, hoài niệm |
-| `dong-ho` | Đông Hồ | Nét đậm, gợi tranh dân gian |
+| `vuon-hoa` | Vườn hoa | Nét đậm, hoa lá quanh khung |
 | `muc-tau` | Mực tàu | Nét cọ, nhiều khoảng trống |
 | `cat-giay` | Cắt giấy | Mảng giấy xé, ấm, thủ công |
 | `bauhaus` | Bauhaus | Hình tròn, vuông, tam giác |

@@ -1,60 +1,50 @@
 # Linh vật
 
-Linh vật nằm trên bìa mỗi số báo. Có hai loại.
+Linh vật nằm trên bìa mỗi số báo, và được **vẽ lại theo nét của từng phong cách**: Sổ tay thì nét bút run, Mực tàu thì nét cọ, Pixel thì ô vuông. Vì vậy linh vật không phải một tấm hình, mà là một bản mô tả các bộ phận.
 
 ## Có sẵn
 
-`linh-vat/cun.png`, `linh-vat/meo.png`, `linh-vat/tho.png` trong thư mục của skill. Dùng nguyên, không vẽ lại.
+Ghi `cun`, `meo` hoặc `tho` ở trường `linh_vat`. Không cần file nào khác.
 
 ## Vẽ từ ảnh thú cưng
 
 1. Xem ảnh người dùng gửi. Chưa thấy ảnh thì xin, và nói họ chọn ảnh rõ mặt, đủ sáng, một bé. Trong ảnh có người thì chỉ vẽ con vật.
-2. Ghi ra 3 đến 5 nét riêng: dáng tai, chỗ có đốm hoặc vằn, mõm dài hay ngắn, kiểu lông, đuôi. Nét người dùng dặn giữ phải có. Trái, phải tính theo phía nhìn vào ảnh; lời dặn không khớp với ảnh thì hỏi lại.
-3. Viết bản vẽ JSON rồi chạy:
+2. Ghi ra 3 đến 5 nét riêng: dáng tai, chỗ có đốm hoặc vằn, mặt tròn hay dài. Nét người dùng dặn giữ phải có. Trái, phải tính theo phía nhìn vào ảnh; lời dặn không khớp với ảnh thì hỏi lại.
+3. Viết bản vẽ JSON rồi chạy lệnh dưới. Hình ra là linh vật trên bốn bìa khác nhau.
 
    ```
-   python3 scripts/ve_linh_vat.py ban-ve.json linh-vat.png
+   python3 scripts/linh_vat.py linh-vat.json xem-thu.png
    ```
 
 4. **Mở hình ra xem** và so với ảnh. Sửa tới khi nhìn ra đúng bé đó, rồi mới đưa người dùng xem.
 5. Hỏi: "Giống chưa? Muốn sửa chỗ nào?". Sửa theo lời họ, tối đa vài lượt, tới khi họ ưng.
-6. Giữ bản vẽ JSON cuối cùng, viết liền một dòng, trong khối CÀI ĐẶT. Mỗi lần lịch chạy là một cuộc trò chuyện mới, nên không có bản vẽ này thì linh vật sẽ mất. Giữ dưới khoảng 40 hình và 4.000 ký tự.
+6. Giữ bản vẽ JSON cuối cùng, viết liền một dòng, trong khối CÀI ĐẶT. Mỗi lần lịch chạy là một cuộc trò chuyện mới, nên không có bản vẽ này thì linh vật sẽ mất.
 
 ### Cách viết bản vẽ
 
-Khung 600 x 600, gốc ở góc trên bên trái. Là một danh sách hình, hình sau đè lên hình trước.
+Dáng ngồi, mắt, mũi, miệng và nét vẽ đã có sẵn. Chỉ cần ghi phần làm nên bé đó. Bắt buộc có `goc`, còn lại tuỳ bé.
 
-| `k` | `d` | Dùng cho |
+| Trường | Giá trị | Ý nghĩa |
 |---|---|---|
-| `kin` | danh sách điểm `[x,y]`, tự nối thành đường cong khép kín | đầu, thân, tai, đốm |
-| `ho` | danh sách điểm, đường cong hở | miệng, râu, nếp chân |
-| `gay` | danh sách điểm, nối thẳng | tờ báo, vòng cổ |
-| `elip` | `[tâm x, tâm y, bán kính x, bán kính y]` | mắt, mũi |
+| `goc` | `cho`, `meo`, `tho` | Loài. Con khác thì chọn loài gần nhất và nói trước với người dùng |
+| `tai` | `cup`, `dung`, `dai` | Tai cụp, tai dựng, tai dài |
+| `tai_dam` | `true`, `false` | Tai sẫm màu hơn mặt |
+| `van` | `true`, `false` | Vằn trên trán, chỉ có ở mèo |
+| `dom` | danh sách đốm | Đốm trên mặt, mỗi đốm là một danh sách điểm |
+| `dom_than` | danh sách đốm | Đốm trên thân |
+| `dau` | danh sách điểm | Dáng đầu riêng, khi bé có mặt dài hoặc rất tròn |
+| `tai_trai`, `tai_phai` | danh sách điểm | Tai riêng, khi hai tai khác nhau hoặc ba kiểu có sẵn không giống |
+| `mat` | số | Vị trí ngang của mắt trái, mặc định khoảng 73. Lớn hơn là hai mắt gần nhau hơn |
 
-- `to`: màu tô từ 0 (đen) tới 255 (trắng). Bỏ đi thì không tô.
-- `net`: độ dày nét, mặc định 8. Đặt 0 để không có viền, hợp với đốm lông.
+Mỗi điểm là `[x, y]`, ít nhất 3 điểm, tự nối thành đường cong khép kín.
 
-### Phong cách
+- `dom`, `dau`, `tai_trai`, `tai_phai`: khung rộng 200, cao 160, giữa mặt ở x = 100. Đầu nằm khoảng x 40 đến 160, y 36 đến 154. Mắt ở khoảng (74, 98) và (126, 98), mũi ở khoảng (100, 112). Tai có thể vượt lên trên, y âm cũng được.
+- `dom_than`: khung 400 x 420. Thân trước nằm khoảng x 160 đến 260, y 210 đến 380. Phần x dưới 215, y trên 280 bị đùi che.
 
-Nét bút đen dày, đơn giản như vẽ tay trong sổ. Đầu to, mắt là chấm đen, dáng ngồi, nhìn thẳng hoặc hơi nghiêng. Chỉ dùng đen, trắng và một hai mức xám, vì máy đọc sách không có màu. Vẽ từ sau ra trước: đuôi, thân, chân, đầu, đốm, tai, mắt, mũi, miệng. Không thêm chữ.
+Đốm tràn ra ngoài đầu hoặc thân sẽ tự được cắt gọn. Không thêm chữ.
 
-Ví dụ một chú chó có đốm ở một bên mắt:
+Ví dụ một chú chó tai cụp sẫm màu, có đốm quanh mắt bên phải và một đốm trước ngực:
 
 ```json
-[
-{"k":"ho","d":[[405,500],[470,480],[490,420],[470,380]],"net":16},
-{"k":"kin","d":[[235,330],[195,440],[200,540],[300,555],[400,540],[405,440],[365,330]],"to":255},
-{"k":"ho","d":[[262,440],[258,500],[250,550]]},
-{"k":"ho","d":[[338,440],[342,500],[350,550]]},
-{"k":"kin","d":[[300,80],[205,110],[170,200],[200,300],[300,345],[400,300],[430,200],[395,110]],"to":255},
-{"k":"kin","d":[[350,140],[325,195],[350,245],[400,235],[405,170]],"to":60,"net":0},
-{"k":"kin","d":[[215,105],[150,120],[115,210],[135,300],[175,290],[195,200]],"to":60},
-{"k":"kin","d":[[385,105],[450,120],[485,210],[465,300],[425,290],[405,200]],"to":60},
-{"k":"elip","d":[250,200,13,15],"to":0,"net":0},
-{"k":"elip","d":[358,200,13,15],"to":0,"net":0},
-{"k":"elip","d":[363,195,4,4],"to":255,"net":0},
-{"k":"elip","d":[302,252,24,17],"to":0,"net":0},
-{"k":"ho","d":[[302,268],[295,292],[262,295]]},
-{"k":"ho","d":[[302,268],[310,292],[342,295]]}
-]
+{"goc":"cho","tai":"cup","tai_dam":true,"dom":[[[112,60],[142,62],[152,92],[136,118],[114,112],[106,86]]],"dom_than":[[[190,220],[240,215],[258,260],[225,290],[190,265]]]}
 ```
